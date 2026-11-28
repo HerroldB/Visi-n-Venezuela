@@ -33,7 +33,7 @@ def nav_markup(depth: int, active: str = '') -> str:
       <div class="header-inner container">
         <a class="brand" href="{pre}" aria-label="Visión Venezuela, volver al inicio">
           <span class="brand-symbol" aria-hidden="true"><span>V</span></span>
-          <span class="brand-copy"><strong>VISIÓN <span>VENEZUELA</span></strong><small>UNA VISIÓN DE PAÍS</small></span>
+          <span class="brand-copy"><strong>VISIÓN <span>VENEZUELA</span></strong><small>{E(DATA['site_kicker'])}</small></span>
         </a>
         <button class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-controls="nav-menu" aria-expanded="false"><span></span><span></span><span></span></button>
         <nav class="main-nav" id="nav-menu" aria-label="Navegación principal">
@@ -49,7 +49,7 @@ def footer(depth: int) -> str:
     pre = root_prefix(depth)
     return f'''<footer class="footer">
       <div class="container footer-top">
-        <div class="footer-brand"><span class="footer-kicker">UNA VISIÓN DE PAÍS</span><strong>VISIÓN<br>VENEZUELA<span class="gold-dot">.</span></strong><p>Una plataforma pública para documentar y desarrollar propuestas de país.</p></div>
+        <div class="footer-brand"><span class="footer-kicker">{E(DATA['site_kicker'])}</span><strong>VISIÓN<br>VENEZUELA<span class="gold-dot">.</span></strong><p>Investigación independiente para simplificar normas y fortalecer instituciones.</p></div>
         <div class="footer-col"><h3>Explorar</h3><a href="{pre}gobierno/ideologia/">Principios</a><a href="{pre}leyes/constitucional/">Leyes</a><a href="{pre}proyectos/infraestructura/">Proyectos</a></div>
         <div class="footer-col"><h3>Documentos</h3><a href="{pre}objetivos/corto-plazo/">Hoja de ruta</a><a href="{pre}faq/">Preguntas frecuentes</a><a href="{pre}">Página principal</a></div>
         <div class="footer-col"><h3>Información</h3><p>Publicación independiente y en desarrollo.</p><p>Los materiales propuestos no son instrumentos jurídicos oficiales.</p></div>
@@ -73,7 +73,7 @@ def html_shell(title: str, desc: str, body: str, depth: int, active: str, extras
   <meta property="og:type" content="website">
   <title>{E(title)} | Visión Venezuela</title>
   <link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{pre}assets/styles.css">
+  <link rel="stylesheet" href="{pre}assets/styles.css">\n  <link rel="stylesheet" href="{pre}assets/reform.css">
   <script src="{pre}assets/app.js" defer></script>
   {extras}
 </head>
@@ -88,37 +88,7 @@ def html_shell(title: str, desc: str, body: str, depth: int, active: str, extras
 
 
 def main_page():
-    pre = './'
-    first_pillars = [
-        ('01', 'Gobierno', 'Arquitectura del Estado, ministerios y principios de organización pública.', 'gobierno/ministerios/', 'arrow-up-right'),
-        ('02', 'Leyes', 'Análisis del marco legal, su depuración y propuestas de actualización.', 'leyes/constitucional/', 'arrow-up-right'),
-        ('03', 'Proyectos', 'Infraestructura, capacidades productivas y desarrollo del capital humano.', 'proyectos/infraestructura/', 'arrow-up-right'),
-        ('04', 'Objetivos', 'Prioridades organizadas en horizontes de corto, mediano y largo plazo.', 'objetivos/corto-plazo/', 'arrow-up-right')
-    ]
-    cards = ''.join(f'''<a class="pillar-card" href="{pre}{lnk}"><span class="card-index">{num} / ÁREA</span><span class="pillar-ornament" aria-hidden="true"><i></i><i></i></span><div class="pillar-bottom"><h3>{E(name)}</h3><span class="small-arrow" aria-hidden="true">↗</span></div><p>{E(desc)}</p></a>''' for num, name, desc, lnk, _ in first_pillars)
-    body = f'''
-    <section class="hero-home"><div class="container hero-home-grid">
-      <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> PLATAFORMA DE PROPUESTAS · VENEZUELA</div>
-        <h1>Una visión de país.<br><span>Un proyecto de futuro.</span></h1>
-        <p>Un espacio para presentar y desarrollar propuestas sobre la reconstrucción institucional, jurídica y económica de Venezuela. Ideas organizadas, documentos abiertos y objetivos que puedan examinarse.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#ejes">Explorar la propuesta <span aria-hidden="true">↗</span></a><a class="text-link" href="#metodo">Cómo se publican los proyectos <span aria-hidden="true">→</span></a></div>
-        <div class="hero-note"><span class="note-rule"></span> DOCUMENTACIÓN EN DESARROLLO · ACCESO PÚBLICO</div>
-      </div>
-      <div class="hero-graphic" aria-label="Composición visual abstracta de arquitectura institucional">
-        <div class="graphic-grid"></div><div class="graphic-diagonal"></div><div class="graphic-circle circle-one"></div><div class="graphic-circle circle-two"></div>
-        <div class="graphic-caption">VZ / 001</div>
-        <div class="graphic-center"><span>V</span><i></i><small>UNA VISIÓN<br>DE PAÍS</small></div>
-        <div class="graphic-bottom"><span>RECONSTRUCCIÓN<br>INSTITUCIONAL</span><span>01 — 04</span></div>
-      </div>
-    </div></section>
-    <section class="micro-strip"><div class="container micro-inner"><span>INSTITUCIONES</span><i></i><span>SEGURIDAD JURÍDICA</span><i></i><span>DESARROLLO</span><i></i><span>PLANIFICACIÓN</span></div></section>
-    <section class="section section-pillars" id="ejes"><div class="container"><div class="section-intro"><div><div class="eyebrow muted"><span class="eyebrow-line"></span> EL PROYECTO</div><h2>Cuatro ejes.<br><span>Una misma visión.</span></h2></div><p>El contenido está dividido por áreas para facilitar su consulta, actualización y evaluación. Cada apartado irá incorporando análisis, propuestas y documentos completos.</p></div>
-    <div class="pillar-grid">{cards}</div></div></section>
-    <section class="editorial-banner"><div class="container editorial-grid"><div class="editorial-mark" aria-hidden="true"><span>VV</span><div class="editorial-lines"></div></div><div class="editorial-content"><div class="eyebrow on-dark"><span class="eyebrow-line"></span> PROPÓSITO</div><h2>Las propuestas merecen ser <em>explicadas,</em> documentadas y examinadas.</h2><p>Este sitio reúne una visión de transformación del país. Los textos se publicarán progresivamente y distinguirán las ideas, los proyectos legislativos y sus fuentes de referencia.</p><a href="{pre}gobierno/ideologia/" class="banner-link">Conocer los principios <span aria-hidden="true">↗</span></a></div></div></section>
-    <section class="section section-method" id="metodo"><div class="container"><div class="section-intro"><div><div class="eyebrow muted"><span class="eyebrow-line"></span> CÓMO LEER EL SITIO</div><h2>Del resumen<br><span>al documento.</span></h2></div><p>Cada página está concebida como un expediente público de consulta: primero las ideas centrales, después la documentación, las referencias y su estado de desarrollo.</p></div>
-    <div class="method-grid"><div class="method-card"><span class="method-num">01</span><div class="method-icon">≡</div><h3>Resumen ejecutivo</h3><p>Una explicación clara del problema, el enfoque y los resultados previstos.</p></div><div class="method-card"><span class="method-num">02</span><div class="method-icon">▤</div><h3>Documento completo</h3><p>Un lector PDF integrado para consultar la propuesta desarrollada cuando esté disponible.</p></div><div class="method-card"><span class="method-num">03</span><div class="method-icon">▧</div><h3>Referencias visuales</h3><p>Fotografías, planos y otros materiales que ilustren cada proyecto.</p></div></div></div></section>
-    <section class="closing-section"><div class="container closing-flex"><div><span class="closing-kicker">EXPLORAR EL CONTENIDO</span><h2>Una agenda abierta<br>al desarrollo de propuestas.</h2></div><a href="{pre}leyes/constitucional/" class="button button-outline">Ver el apartado de leyes <span aria-hidden="true">↗</span></a></div></section>
-    '''
+    body = (ROOT / 'content' / 'home.html').read_text(encoding='utf-8')
     (ROOT / 'index.html').write_text(html_shell('Inicio', DATA['site_description'], body, 0, 'inicio'), encoding='utf-8')
 
 
