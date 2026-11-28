@@ -33,7 +33,7 @@ def nav_markup(depth: int, active: str = '') -> str:
       <div class="header-inner container">
         <a class="brand" href="{pre}" aria-label="Visión Venezuela, volver al inicio">
           <span class="brand-symbol" aria-hidden="true"><span>V</span></span>
-          <span class="brand-copy"><strong>VISIÓN <span>VENEZUELA</span></strong><small>UNA VISIÓN DE PAÍS</small></span>
+          <span class="brand-copy"><strong>VISIÓN <span>VENEZUELA</span></strong><small>{E(DATA['site_kicker'])}</small></span>
         </a>
         <button class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-controls="nav-menu" aria-expanded="false"><span></span><span></span><span></span></button>
         <nav class="main-nav" id="nav-menu" aria-label="Navegación principal">
@@ -49,7 +49,7 @@ def footer(depth: int) -> str:
     pre = root_prefix(depth)
     return f'''<footer class="footer">
       <div class="container footer-top">
-        <div class="footer-brand"><span class="footer-kicker">UNA VISIÓN DE PAÍS</span><strong>VISIÓN<br>VENEZUELA<span class="gold-dot">.</span></strong><p>Una plataforma pública para documentar y desarrollar propuestas de país.</p></div>
+        <div class="footer-brand"><span class="footer-kicker">{E(DATA['site_kicker'])}</span><strong>VISIÓN<br>VENEZUELA<span class="gold-dot">.</span></strong><p>Investigación independiente para simplificar normas y fortalecer instituciones.</p></div>
         <div class="footer-col"><h3>Explorar</h3><a href="{pre}gobierno/ideologia/">Principios</a><a href="{pre}leyes/constitucional/">Leyes</a><a href="{pre}proyectos/infraestructura/">Proyectos</a></div>
         <div class="footer-col"><h3>Documentos</h3><a href="{pre}objetivos/corto-plazo/">Hoja de ruta</a><a href="{pre}faq/">Preguntas frecuentes</a><a href="{pre}">Página principal</a></div>
         <div class="footer-col"><h3>Información</h3><p>Publicación independiente y en desarrollo.</p><p>Los materiales propuestos no son instrumentos jurídicos oficiales.</p></div>
@@ -74,6 +74,7 @@ def html_shell(title: str, desc: str, body: str, depth: int, active: str, extras
   <title>{E(title)} | Visión Venezuela</title>
   <link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{pre}assets/styles.css">
+  <link rel="stylesheet" href="{pre}assets/reform.css">
   <script src="{pre}assets/app.js" defer></script>
   {extras}
 </head>
@@ -88,37 +89,7 @@ def html_shell(title: str, desc: str, body: str, depth: int, active: str, extras
 
 
 def main_page():
-    pre = './'
-    first_pillars = [
-        ('01', 'Gobierno', 'Arquitectura del Estado, ministerios y principios de organización pública.', 'gobierno/ministerios/', 'arrow-up-right'),
-        ('02', 'Leyes', 'Análisis del marco legal, su depuración y propuestas de actualización.', 'leyes/constitucional/', 'arrow-up-right'),
-        ('03', 'Proyectos', 'Infraestructura, capacidades productivas y desarrollo del capital humano.', 'proyectos/infraestructura/', 'arrow-up-right'),
-        ('04', 'Objetivos', 'Prioridades organizadas en horizontes de corto, mediano y largo plazo.', 'objetivos/corto-plazo/', 'arrow-up-right')
-    ]
-    cards = ''.join(f'''<a class="pillar-card" href="{pre}{lnk}"><span class="card-index">{num} / ÁREA</span><span class="pillar-ornament" aria-hidden="true"><i></i><i></i></span><div class="pillar-bottom"><h3>{E(name)}</h3><span class="small-arrow" aria-hidden="true">↗</span></div><p>{E(desc)}</p></a>''' for num, name, desc, lnk, _ in first_pillars)
-    body = f'''
-    <section class="hero-home"><div class="container hero-home-grid">
-      <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> PLATAFORMA DE PROPUESTAS · VENEZUELA</div>
-        <h1>Una visión de país.<br><span>Un proyecto de futuro.</span></h1>
-        <p>Un espacio para presentar y desarrollar propuestas sobre la reconstrucción institucional, jurídica y económica de Venezuela. Ideas organizadas, documentos abiertos y objetivos que puedan examinarse.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#ejes">Explorar la propuesta <span aria-hidden="true">↗</span></a><a class="text-link" href="#metodo">Cómo se publican los proyectos <span aria-hidden="true">→</span></a></div>
-        <div class="hero-note"><span class="note-rule"></span> DOCUMENTACIÓN EN DESARROLLO · ACCESO PÚBLICO</div>
-      </div>
-      <div class="hero-graphic" aria-label="Composición visual abstracta de arquitectura institucional">
-        <div class="graphic-grid"></div><div class="graphic-diagonal"></div><div class="graphic-circle circle-one"></div><div class="graphic-circle circle-two"></div>
-        <div class="graphic-caption">VZ / 001</div>
-        <div class="graphic-center"><span>V</span><i></i><small>UNA VISIÓN<br>DE PAÍS</small></div>
-        <div class="graphic-bottom"><span>RECONSTRUCCIÓN<br>INSTITUCIONAL</span><span>01 — 04</span></div>
-      </div>
-    </div></section>
-    <section class="micro-strip"><div class="container micro-inner"><span>INSTITUCIONES</span><i></i><span>SEGURIDAD JURÍDICA</span><i></i><span>DESARROLLO</span><i></i><span>PLANIFICACIÓN</span></div></section>
-    <section class="section section-pillars" id="ejes"><div class="container"><div class="section-intro"><div><div class="eyebrow muted"><span class="eyebrow-line"></span> EL PROYECTO</div><h2>Cuatro ejes.<br><span>Una misma visión.</span></h2></div><p>El contenido está dividido por áreas para facilitar su consulta, actualización y evaluación. Cada apartado irá incorporando análisis, propuestas y documentos completos.</p></div>
-    <div class="pillar-grid">{cards}</div></div></section>
-    <section class="editorial-banner"><div class="container editorial-grid"><div class="editorial-mark" aria-hidden="true"><span>VV</span><div class="editorial-lines"></div></div><div class="editorial-content"><div class="eyebrow on-dark"><span class="eyebrow-line"></span> PROPÓSITO</div><h2>Las propuestas merecen ser <em>explicadas,</em> documentadas y examinadas.</h2><p>Este sitio reúne una visión de transformación del país. Los textos se publicarán progresivamente y distinguirán las ideas, los proyectos legislativos y sus fuentes de referencia.</p><a href="{pre}gobierno/ideologia/" class="banner-link">Conocer los principios <span aria-hidden="true">↗</span></a></div></div></section>
-    <section class="section section-method" id="metodo"><div class="container"><div class="section-intro"><div><div class="eyebrow muted"><span class="eyebrow-line"></span> CÓMO LEER EL SITIO</div><h2>Del resumen<br><span>al documento.</span></h2></div><p>Cada página está concebida como un expediente público de consulta: primero las ideas centrales, después la documentación, las referencias y su estado de desarrollo.</p></div>
-    <div class="method-grid"><div class="method-card"><span class="method-num">01</span><div class="method-icon">≡</div><h3>Resumen ejecutivo</h3><p>Una explicación clara del problema, el enfoque y los resultados previstos.</p></div><div class="method-card"><span class="method-num">02</span><div class="method-icon">▤</div><h3>Documento completo</h3><p>Un lector PDF integrado para consultar la propuesta desarrollada cuando esté disponible.</p></div><div class="method-card"><span class="method-num">03</span><div class="method-icon">▧</div><h3>Referencias visuales</h3><p>Fotografías, planos y otros materiales que ilustren cada proyecto.</p></div></div></div></section>
-    <section class="closing-section"><div class="container closing-flex"><div><span class="closing-kicker">EXPLORAR EL CONTENIDO</span><h2>Una agenda abierta<br>al desarrollo de propuestas.</h2></div><a href="{pre}leyes/constitucional/" class="button button-outline">Ver el apartado de leyes <span aria-hidden="true">↗</span></a></div></section>
-    '''
+    body = (ROOT / 'content' / 'home.html').read_text(encoding='utf-8')
     (ROOT / 'index.html').write_text(html_shell('Inicio', DATA['site_description'], body, 0, 'inicio'), encoding='utf-8')
 
 
@@ -128,7 +99,7 @@ def item_page(section, item):
     title = override.get('title', item['title'])
     intro = override.get('intro', item['intro'])
     summary = override.get('summary', f'Este apartado reunirá el diagnóstico, las propuestas y los documentos de trabajo relacionados con {title.lower()}. El contenido se publicará de manera progresiva y estará acompañado, cuando corresponda, por fuentes y referencias.')
-    highlights = override.get('focus', ['Diagnóstico y contexto', 'Propuestas y desarrollo', 'Implementación y seguimiento'])
+    highlights = override.get('focus', ['Marco normativo e historia', 'Alternativas y consecuencias', 'Viabilidad y transición'])
     pdf = override.get('pdf', '').strip()
     images = override.get('images', [])
     status = override.get('status', 'En preparación')
@@ -157,11 +128,11 @@ def item_page(section, item):
       </div></section>
       <section class="body-section"><div class="container content-layout">
        <article class="article-content"><div class="status-line"><span class="status-pill"><span></span> {E(status)}</span><span>ÚLTIMA ACTUALIZACIÓN: {E(updated)}</span></div>
-       <section class="article-section" id="resumen"><div class="eyebrow muted"><span class="eyebrow-line"></span> 01 / PRESENTACIÓN</div><h2>Resumen de la propuesta</h2><p class="lead-paragraph">{E(summary)}</p><p class="subtle-para">Este espacio se actualizará con el contenido específico del proyecto. No se incorporarán posiciones ni conclusiones como definitivas mientras no se haya preparado su documentación.</p>
-       <div class="focus-list"><span class="small-cap">ESTRUCTURA PREVISTA</span>{tiles}</div></section>
-       <section class="article-section" id="documento"><div class="eyebrow muted"><span class="eyebrow-line"></span> 02 / PUBLICACIÓN COMPLETA</div><h2>Documento del proyecto</h2><p>Consulta aquí el texto completo, su fundamentación y las referencias correspondientes.</p>{pdfbox}</section>
-       <section class="article-section" id="referencias"><div class="eyebrow muted"><span class="eyebrow-line"></span> 03 / MATERIAL VISUAL</div><h2>Referencias e imágenes</h2><p>Material complementario para ilustrar, contextualizar y documentar el proyecto.</p><div class="gallery-grid">{gallery}</div></section></article>
-       <aside class="article-sidebar"><div class="sticky-side"><div class="sidebar-label">EN ESTA PÁGINA</div><a href="#resumen"><span>01</span> Resumen ejecutivo</a><a href="#documento"><span>02</span> Documento PDF</a><a href="#referencias"><span>03</span> Referencias visuales</a><div class="side-divider"></div><span class="sidebar-label">ESTADO</span><p>Contenido en elaboración. La publicación final incorporará sus fuentes y documentos de respaldo.</p><a class="side-link" href="{pre}faq/">Preguntas frecuentes <span aria-hidden="true">↗</span></a></div></aside>
+       <div class="vv-audit-panel" aria-label="Ficha de seguimiento de reforma"><div><span>BASE NORMATIVA</span><strong>{E(override.get('base_normativa', 'Por documentar'))}</strong></div><div><span>DICTAMEN DE VIABILIDAD</span><strong>{E(override.get('viabilidad', 'INDETERMINADA'))}</strong></div><div><span>INTERVENCIÓN PROPUESTA</span><strong>{E(override.get('intervencion', 'Por definir'))}</strong></div></div><section class="article-section" id="resumen"><div class="eyebrow muted"><span class="eyebrow-line"></span> 01 / DIAGNÓSTICO</div><h2>Alcance de la revisión</h2><p class="lead-paragraph">{E(summary)}</p><p class="subtle-para">Antes de cualquier recomendación se revisarán las fuentes oficiales, la base constitucional, la jerarquía y las dependencias normativas, además de los costos, riesgos y la viabilidad de implementación.</p>
+       <div class="focus-list"><span class="small-cap">ELEMENTOS A EXAMINAR</span>{tiles}</div></section>
+       <section class="article-section" id="documento"><div class="eyebrow muted"><span class="eyebrow-line"></span> 02 / DOCUMENTACIÓN TÉCNICA</div><h2>Informe y propuesta</h2><p>Consulta aquí el texto completo, su fundamentación y las referencias correspondientes.</p>{pdfbox}</section>
+       <section class="article-section" id="referencias"><div class="eyebrow muted"><span class="eyebrow-line"></span> 03 / MATERIAL COMPLEMENTARIO</div><h2>Fuentes y apoyos visuales</h2><p>Las fuentes jurídicas y bibliográficas se consignarán en el informe; este apartado incorpora recursos visuales cuando sean pertinentes.</p><div class="gallery-grid">{gallery}</div></section></article>
+       <aside class="article-sidebar"><div class="sticky-side"><div class="sidebar-label">EN ESTA PÁGINA</div><a href="#resumen"><span>01</span> Alcance y diagnóstico</a><a href="#documento"><span>02</span> Documento PDF</a><a href="#referencias"><span>03</span> Fuentes y apoyos</a><div class="side-divider"></div><span class="sidebar-label">ESTADO</span><p>Contenido en elaboración. La publicación final incorporará sus fuentes y documentos de respaldo.</p><a class="side-link" href="{pre}faq/">Preguntas frecuentes <span aria-hidden="true">↗</span></a></div></aside>
       </div></section>
       <section class="related-section"><div class="container related-inner"><div><div class="eyebrow muted"><span class="eyebrow-line"></span> CONTINUAR EXPLORANDO</div><h2>Más áreas de {E(section['label'].lower())}.</h2></div><div class="related-list">{related_links(section, item, pre)}</div></div></section>
     '''
