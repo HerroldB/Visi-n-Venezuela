@@ -1,4 +1,6 @@
-> **Nueva orientación editorial (2026-11).** Visión Venezuela es un programa de desregulación y libertad independiente, no un ministerio. Se conservaron las rutas anteriores. La portada ahora se edita en `content/home.html`, los estilos complementarios en `assets/reform.css` y el marco editorial en [este documento](content/PROGRAMA_DESREGULACION.md). La propuesta no se despliega sin aprobación.\n\n# VISIÓN VENEZUELA
+> **Nueva orientación editorial (2026-11).** Visión Venezuela es un programa de desregulación y libertad independiente, no un ministerio. Se conservaron las rutas anteriores. La portada ahora se edita en `content/home.html`, los estilos complementarios en `assets/reform.css` y el marco editorial en [este documento](content/PROGRAMA_DESREGULACION.md). La propuesta no se despliega sin aprobación.
+
+# VISIÓN VENEZUELA
 
 Sitio informativo estático, gratuito y preparado para **GitHub Pages**.
 
