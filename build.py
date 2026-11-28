@@ -73,7 +73,8 @@ def html_shell(title: str, desc: str, body: str, depth: int, active: str, extras
   <meta property="og:type" content="website">
   <title>{E(title)} | Visión Venezuela</title>
   <link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{pre}assets/styles.css">\n  <link rel="stylesheet" href="{pre}assets/reform.css">
+  <link rel="stylesheet" href="{pre}assets/styles.css">
+  <link rel="stylesheet" href="{pre}assets/reform.css">
   <script src="{pre}assets/app.js" defer></script>
   {extras}
 </head>
